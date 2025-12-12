@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindU - IP Marketplace</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: #f7f8fa;
+    color: #333;
+  }
+
+  .container {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+    color: #111;
+  }
+
+  .subtext {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #111;
+  }
+
+  p {
+    opacity: 0.8;
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 5px 0;
+    color: white;
+    background: #007bff;
+    transition: 0.2s ease;
+  }
+
+  .btn:hover {
+    background: #0056b3;
+  }
+
+  .btn-alt {
+    background: #6c757d;
+  }
+
+  label {
+    margin-top: 12px;
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 15px;
+  }
+
+  textarea {
+    height: 90px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .drag-area {
+    margin-top: 10px;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px dashed #ccc;
+    color: #666;
+    background: #fafafa;
+    transition: 0.2s ease;
+  }
+
+  .drag-area.dragover {
+    background: #f0f4ff;
+    border-color: #007bff;
+    color: #007bff;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Portal Branding -->
+  <h1>MindU</h1>
+  <div class="subtext">Ideas from my mind to you</div>
+
+  <p>Select your role to begin your IP transaction.</p>
+
+  <!-- ROLE SELECTION -->
+  <div id="step-choice">
+    <button class="btn" onclick="selectRole('seller')">I am a Seller</button>
+    <button class="btn btn-alt" onclick="selectRole('buyer')">I am a Buyer</button>
+  </div>
+
+  <!-- SELLER FORM -->
+  <div id="seller-form" class="hidden">
+    <h2>Seller Information</h2>
+
+    <label>Field of Innovation</label>
+    <select id="seller-ip-type">
+      <option>Business</option>
+      <option>Finance</option>
+      <option>Design</option>
+      <option>Technology</option>
+      <option>Sustainability</option>
+      <option>Science</option>
+      <option>Medicine</option>
+      <option>Other</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="seller-desc"></textarea>
+
+    
+
+    <label>Asking Price</label>
+    <input id="seller-price">
+
+    <label>Upload Documents</label>
+    <div id="seller-drop" class="drag-area">Drop files here or click to upload</div>
+
+    <button class="btn" onclick="submitSeller()">Submit Listing</button>
+    <button class="btn btn-alt" onclick="resetAll()">Back</button>
+  </div>
+
+  <!-- BUYER FORM -->
+  <div id="buyer-form" class="hidden">
+    <h2>Buyer Requirements</h2>
+
+    <label>Field of Interest</label>
+    <select id="buyer-ip-type">
+      <option>Business</option>
+      <option>Finance</option>
+      <option>Design</option>
+      <option>Technology</option>
+      <option>Sustainability</option>
+      <option>Science</option>
+      <option>Medicine</option>
+      <option>Other</option>
+    </select>
+
+    <label>Describe What You Need</label>
+    <textarea id="buyer-desc"></textarea>
+
+
+
+    <label>Budget</label>
+    <input id="buyer-budget">
+
+    <button class="btn" onclick="submitBuyer()">Submit Request</button>
+    <button class="btn btn-alt" onclick="resetAll()">Back</button>
+  </div>
+
+</div>
+
+<script>
+
+function selectRole(role) {
+  document.getElementById("step-choice").classList.add("hidden");
+
+  if (role === "seller") {
+    document.getElementById("seller-form").classList.remove("hidden");
+  } else {
+    document.getElementById("buyer-form").classList.remove("hidden");
+  }
+}
+
+function resetAll() {
+  location.reload();
+}
+
+function submitSeller() {
+  const data = {
+    field: document.getElementById("seller-ip-type").value,
+    description: document.getElementById("seller-desc").value,
+    jurisdiction: document.getElementById("seller-jurisdiction").value,
+    price: document.getElementById("seller-price").value
+  };
+  console.log("SELLER SUBMISSION:", data);
+  alert("Seller listing submitted. (Check console)");
+}
+
+function submitBuyer() {
+  const data = {
+    field: document.getElementById("buyer-ip-type").value,
+    description: document.getElementById("buyer-desc").value,
+    jurisdiction: document.getElementById("buyer-jurisdiction").value,
+    budget: document.getElementById("buyer-budget").value
+  };
+  console.log("BUYER SUBMISSION:", data);
+  alert("Buyer request submitted. (Check console)");
+}
+
+// Drag & Drop
+const dropArea = document.getElementById("seller-drop");
+
+dropArea.addEventListener("click", () => {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.multiple = true;
+  input.onchange = () => console.log("Files:", input.files);
+  input.click();
+});
+
+dropArea.addEventListener("dragover", e => {
+  e.preventDefault();
+  dropArea.classList.add("dragover");
+});
+
+dropArea.addEventListener("dragleave", () => {
+  dropArea.classList.remove("dragover");
+});
+
+dropArea.addEventListener("drop", e => {
+  e.preventDefault();
+  dropArea.classList.remove("dragover");
+  console.log("Dropped Files:", e.dataTransfer.files);
+});
+
+</script>
+
+</body>
+</html>
